@@ -18,7 +18,7 @@ Shared geometry / timing / conflict / energy-cost code lives under `src/planning
 ## Rules
 
 - One item capacity; reverse out of shelves; return home when done
-- Grid size **10×10** to **30×30** (default **30×30**); **four product types (A–D)** for now
+- Grid size **10×10** to **30×30** (default **20×20**); **four product types (A–D)** for now
 - Up to **four robots** on the map (lower index = higher conflict priority)
 - Shared corridors/cells allowed
 - Never same cell at the same time — lower-priority robot inserts waits

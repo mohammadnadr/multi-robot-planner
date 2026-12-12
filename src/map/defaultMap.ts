@@ -12,36 +12,36 @@ export function emptyGrid(width: number, height: number): CellType[][] {
   );
 }
 
-/** Default 30×30 warehouse: four pick aisles, delivery band, up to four robots. */
+/** Default 20×20 warehouse: four pick aisles, delivery band, up to four robots. */
 export function createDefaultMap(
   width = DEFAULT_GRID_SIZE,
   height = DEFAULT_GRID_SIZE,
 ): GridMap {
   const cells = emptyGrid(width, height);
-  const aisleX = [4, 10, 16, 22];
+  const aisleX = [3, 7, 11, 15];
 
   for (let yi = 0; yi < ACTIVE_PRODUCT_TYPES.length; yi++) {
     const x = aisleX[yi];
     if (x >= width) continue;
     const shelfVal = (yi + 1) as CellType;
-    for (let y = 4; y <= Math.min(21, height - 1); y++) {
+    for (let y = 3; y <= Math.min(14, height - 1); y++) {
       cells[y][x] = shelfVal;
     }
   }
 
-  const delivY = Math.min(25, height - 1);
+  const delivY = Math.min(17, height - 1);
   const delivCells = [
-    { x: 12, y: delivY },
-    { x: 13, y: delivY },
-    { x: 14, y: delivY },
-    { x: 15, y: delivY },
+    { x: 8, y: delivY },
+    { x: 9, y: delivY },
+    { x: 10, y: delivY },
+    { x: 11, y: delivY },
   ];
   for (const { x, y } of delivCells) {
     if (x < width && y < height) cells[y][x] = DELIVERY_CELL;
   }
-  const delivery = { x: 13, y: delivY };
+  const delivery = { x: 9, y: delivY };
 
-  const robotRows = [6, 12, 18, 24];
+  const robotRows = [4, 8, 12, 16];
   const robots = robotRows
     .filter((y) => y < height)
     .slice(0, MAX_ROBOTS)
