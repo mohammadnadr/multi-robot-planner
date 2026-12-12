@@ -2,7 +2,7 @@ import type { AllResults, AlgorithmId, PlanResult } from '../types';
 import { rescorePlanResult } from './costEngine';
 import type { CostConfig } from './types';
 
-const IDS: AlgorithmId[] = ['greedy', 'prioritized', 'aco', 'genetic'];
+const IDS: AlgorithmId[] = ['aco', 'genetic'];
 
 export function rescoreAllResults(
   results: AllResults,

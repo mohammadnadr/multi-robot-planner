@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ALGORITHM_ORDER } from '../algorithms';
 import { HELP } from '../help/glossary';
 import type { AlgorithmId, AllResults, GridMap } from '../types';
@@ -8,8 +8,6 @@ import { GridCanvas } from './GridCanvas';
 import { LabelWithInfo } from './LabelWithInfo';
 
 const ALGO_HELP: Record<AlgorithmId, string> = {
-  greedy: HELP.greedy,
-  prioritized: HELP.prioritized,
   aco: HELP.aco,
   genetic: HELP.genetic,
 };
@@ -33,7 +31,14 @@ export function AnimationView({
   const [playing, setPlaying] = useState(true);
   const [frame, setFrame] = useState(0);
 
-  const canvasSize = useCanvasSize({ max: 500, min: 280 });
+  const canvasHostRef = useRef<HTMLDivElement>(null);
+  const canvasSize = useCanvasSize({
+    max: 900,
+    min: 160,
+    containerRef: canvasHostRef,
+    gridWidth: map.width,
+    gridHeight: map.height,
+  });
   const result = results[algId];
   const maxFrame = useMemo(() => {
     let m = 1;
@@ -111,13 +116,15 @@ export function AnimationView({
       </div>
 
       <div className="anim-layout">
-        <GridCanvas
-          map={map}
-          size={canvasSize}
-          paths={result.paths}
-          frame={frame}
-          className="grid-canvas--responsive"
-        />
+        <div className="anim-canvas-host" ref={canvasHostRef}>
+          <GridCanvas
+            map={map}
+            size={canvasSize}
+            paths={result.paths}
+            frame={frame}
+            className="grid-canvas--responsive"
+          />
+        </div>
         <aside>
           <h2>
             <LabelWithInfo tip={ALGO_HELP[algId]} placement="down">

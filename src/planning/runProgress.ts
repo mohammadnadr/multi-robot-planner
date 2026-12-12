@@ -14,7 +14,7 @@ export type RunProgress = {
   detail: string;
   /** 0–1 progress within the current algorithm step */
   subProgress: number;
-  /** 0–1 overall across all four algorithms */
+  /** 0–1 overall across all algorithms */
   overallProgress: number;
 };
 
@@ -26,14 +26,6 @@ export const ALGORITHM_STEPS: Record<
   AlgorithmId,
   { title: string; short: string }
 > = {
-  greedy: {
-    title: 'Greedy Earliest-Finish',
-    short: 'Greedy',
-  },
-  prioritized: {
-    title: 'Prioritized + Waits',
-    short: 'Prioritized',
-  },
   aco: {
     title: 'Ant Colony (ACO)',
     short: 'ACO',
@@ -44,7 +36,7 @@ export const ALGORITHM_STEPS: Record<
   },
 };
 
-const ALGORITHM_COUNT = 4;
+const ALGORITHM_COUNT = 2;
 
 export function overallFromCompleted(
   completedCount: number,

@@ -19,7 +19,7 @@ export function AnimationPage() {
 
   const id: AlgorithmId = isAlgorithmId(algorithmId)
     ? algorithmId
-    : 'greedy';
+    : 'aco';
 
   if (!isAlgorithmId(algorithmId)) {
     return <Navigate to={`/animation/${id}`} replace />;

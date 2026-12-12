@@ -104,7 +104,7 @@ export type PlanResult = PlanMetrics & {
   deliverySeconds: number;
 };
 
-export type AlgorithmId = 'greedy' | 'prioritized' | 'aco' | 'genetic';
+export type AlgorithmId = 'aco' | 'genetic';
 
 export type AlgorithmResult = PlanResult & {
   id: AlgorithmId;

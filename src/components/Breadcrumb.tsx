@@ -5,8 +5,6 @@ import type { AlgorithmId } from '../types';
 type Crumb = { label: string; to?: string };
 
 const ALGO_LABELS: Record<AlgorithmId, string> = {
-  greedy: 'Greedy',
-  prioritized: 'Prioritized',
   aco: 'Ant Colony',
   genetic: 'Genetic',
 };

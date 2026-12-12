@@ -83,7 +83,7 @@ export function AppLayout() {
         className={`sidebar${isMobile ? (sidebarOpen ? ' sidebar--open' : ' sidebar--closed') : ''}`}
       >
         <h1>Multi-AGV Planner</h1>
-        <p className="subtitle">React · 4 algorithms · energy-first costs</p>
+        <p className="subtitle">React · ACO + Genetic · energy-first costs</p>
 
         <ToolBar tool={tool} onTool={setTool} />
         <DemandPanel demand={demand} onChange={setDemand} />

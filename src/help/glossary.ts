@@ -65,7 +65,7 @@ export const HELP = {
   timeValuePerMakespanUsd: 'Dollars per Makespan step — turns schedule length into money.',
 
   // Results / metrics
-  algorithm: 'Which planner produced this row (Greedy, Prioritized, ACO, or Genetic).',
+  algorithm: 'Which planner produced this row (Ant Colony or Genetic).',
   makespan:
     'Time when the last robot finishes (including waits and accel dwell). Lower is better for speed.',
   pathLen: 'Total geometric path length (cells visited) summed over robots, before wait insertion timing.',
@@ -80,18 +80,14 @@ export const HELP = {
   eTurnCol: 'Extra energy from 90° turns after slowing down.',
   eReverseCol: 'Extra energy from reverse maneuvers (shelf exit).',
   eIdleCol: 'Energy spent while waiting (conflict waits or idle).',
-  bestMakespan: 'This algorithm has the lowest Makespan among the four.',
-  bestUsd: 'This algorithm has the lowest Total $ among the four.',
+  bestMakespan: 'This algorithm has the lowest Makespan among the compared planners.',
+  bestUsd: 'This algorithm has the lowest Total $ among the compared planners.',
   pickDeliver: 'Ops fees for each pick cycle and each delivery stop.',
   fleetTime: 'Fleet fixed cost × robots used, plus time-value × Makespan.',
   perRobot: 'Per-robot finish time, energy, and motion $ for transparency.',
   energyByAction: 'Energy split by action type; each converts to $ via energy price.',
 
   // Algorithms
-  greedy:
-    'Greedy earliest-finish: repeatedly assigns the next task to the robot with the lowest estimated finish time, then inserts waits for conflicts.',
-  prioritized:
-    'Priority-aware load fill: higher-priority robots (lower index) get tasks when loads are equal; lower-priority robots wait on cell conflicts.',
   aco: 'Ant Colony Optimization searches task→robot assignments with pheromone; fitness is Makespan after path build and waits.',
   genetic:
     'Genetic algorithm evolves task order and how tasks are split across robots; fitness is Makespan after path build and waits.',

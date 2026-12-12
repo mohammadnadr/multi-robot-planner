@@ -21,8 +21,6 @@ function lastFrame(paths: TimedPaths): number {
 }
 
 const ALGO_HELP: Record<AlgorithmId, string> = {
-  greedy: HELP.greedy,
-  prioritized: HELP.prioritized,
   aco: HELP.aco,
   genetic: HELP.genetic,
 };

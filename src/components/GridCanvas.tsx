@@ -4,6 +4,7 @@ import type { GridMap, TimedPaths } from '../types';
 
 type Props = {
   map: GridMap;
+  /** Longer-side pixel budget; canvas aspect follows the map. */
   size?: number;
   paths?: TimedPaths | null;
   frame?: number;
@@ -23,6 +24,13 @@ export function GridCanvas({
 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
 
+  const cell = Math.max(
+    1,
+    Math.floor(size / Math.max(map.width, map.height)),
+  );
+  const canvasW = cell * map.width;
+  const canvasH = cell * map.height;
+
   useEffect(() => {
     const cv = ref.current;
     if (!cv) return;
@@ -31,20 +39,18 @@ export function GridCanvas({
     drawGrid(ctx, map, size, { paths, frame, showRobots });
   }, [map, size, paths, frame, showRobots]);
 
-  const cell = Math.floor(size / Math.max(map.width, map.height));
-
   return (
     <canvas
       ref={ref}
-      width={size}
-      height={size}
+      width={canvasW}
+      height={canvasH}
       className={className ?? 'grid-canvas'}
-      style={{ maxWidth: '100%', height: 'auto', touchAction: 'manipulation' }}
+      style={{ maxWidth: '100%', maxHeight: '100%', height: 'auto', touchAction: 'manipulation' }}
       onClick={(e) => {
         if (!onCellClick) return;
         const rect = e.currentTarget.getBoundingClientRect();
-        const scaleX = size / rect.width;
-        const scaleY = size / rect.height;
+        const scaleX = canvasW / rect.width;
+        const scaleY = canvasH / rect.height;
         const localX = (e.clientX - rect.left) * scaleX;
         const localY = (e.clientY - rect.top) * scaleY;
         const x = Math.floor(localX / cell);

@@ -1,8 +1,8 @@
 import type { CellType, ShelfType } from './types';
 
-export const DEFAULT_GRID_SIZE = 20;
+export const DEFAULT_GRID_SIZE = 30;
 export const GRID_MIN = 10;
-export const GRID_MAX = 50;
+export const GRID_MAX = 30;
 
 export const MAX_DEMAND = 6;
 export const MAX_ROBOTS = 4;

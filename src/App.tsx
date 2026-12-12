@@ -17,7 +17,7 @@ export default function App() {
             <Route index element={<Navigate to="/editor" replace />} />
             <Route path="editor" element={<EditorPage />} />
             <Route path="results" element={<ResultsPage />} />
-            <Route path="animation" element={<Navigate to="/animation/greedy" replace />} />
+            <Route path="animation" element={<Navigate to="/animation/aco" replace />} />
             <Route path="animation/:algorithmId" element={<AnimationPage />} />
             <Route path="*" element={<Navigate to="/editor" replace />} />
           </Route>

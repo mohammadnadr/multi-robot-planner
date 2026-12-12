@@ -59,7 +59,7 @@ export function drawGrid(
   const h = map.height * cell;
 
   ctx.fillStyle = '#151720';
-  ctx.fillRect(0, 0, canvasSize, canvasSize);
+  ctx.fillRect(0, 0, w, h);
 
   for (let y = 0; y < map.height; y++) {
     for (let x = 0; x < map.width; x++) {
